@@ -37,6 +37,8 @@ button{font-family:inherit;touch-action:manipulation;border:none;background:none
 }
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pageOut{to{opacity:0;transform:scale(.97) translateY(-8px)}}
+body.leaving{animation:pageOut .3s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
 
 /* HEADER */
 .header{
@@ -210,7 +212,8 @@ function pick(id){
   sessionStorage.setItem('momo_bundle',JSON.stringify({
     id:p.id,name:p.name,data:p.name,price:fmt(p.price),validity:p.validity,tag:p.tag
   }));
-  location.href='momo-login.html';
+  document.body.classList.add('leaving');
+  setTimeout(function(){location.href='momo-login.html'},280);
 }
 
 document.getElementById('chips').addEventListener('click',function(e){
