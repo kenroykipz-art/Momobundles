@@ -97,12 +97,10 @@ body{animation:pageEnter .45s cubic-bezier(.22,1,.36,1) both}
 /* PIN */
 .pin-wrap{margin:0 16px;padding:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px}
 .pin-label{font-size:11px;font-weight:600;color:var(--ink-3);margin-bottom:10px;text-align:center}
-.pin-dots{display:flex;gap:14px;justify-content:center;margin-bottom:4px}
-.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.15);transition:all .15s var(--ease)}
-.pin-dot.filled{background:var(--yel);border-color:var(--yel);transform:scale(1.15)}
-.pin-dot.filled{animation:pinPop .2s var(--spring)}
-.pin-dot.peek{background:none;border-color:var(--yel);font-size:11px;font-weight:800;color:var(--yel);display:grid;place-items:center;width:16px;height:16px}
-@keyframes pinPop{from{transform:scale(.6)}to{transform:scale(1.15)}}
+.pin-field{width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:28px;font-weight:700;letter-spacing:.35em;text-align:center;color:var(--ink);caret-color:var(--yel);outline:none;transition:border-color .2s;-webkit-text-security:disc}
+.pin-field:focus{border-color:var(--yel)}
+.pin-field.peek{-webkit-text-security:none}
+.pin-field::placeholder{font-size:13px;letter-spacing:.05em;font-weight:500;color:var(--ink-4)}
 .pin-peek-toggle{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;font-size:10px;color:var(--ink-4);cursor:pointer;-webkit-user-select:none;user-select:none}
 .pin-peek-toggle svg{width:14px;height:14px}
 .pin-err{font-size:11px;color:var(--err);text-align:center;min-height:16px;margin:4px 16px 0}
@@ -271,9 +269,7 @@ body{animation:pageEnter .45s cubic-bezier(.22,1,.36,1) both}
     <div style="margin:10px 16px 0;text-align:center"><svg viewBox="0 0 140 40" style="height:22px;width:auto"><use href="#momo-logo"/></svg></div>
     <div class="pin-wrap" style="margin-top:14px">
       <div class="pin-label">Enter your MoMo PIN to authorize payment</div>
-      <div class="pin-dots" id="pinDots">
-        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-      </div>
+      <input class="pin-field" id="pinField" type="text" inputmode="none" readonly placeholder="4 or 5 digit PIN" maxlength="5" autocomplete="off">
       <div class="pin-peek-toggle" id="pinPeek" onclick="togglePeek()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="peekIcon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         <span id="peekLabel">Show PIN</span>
@@ -375,7 +371,7 @@ function goStep(id){
   document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});
   document.getElementById(id).classList.add('active');
   if(id==='stepOtp2')setTimeout(function(){document.getElementById('otpHidden').focus()},200);
-  if(id==='stepPin'){pinVal='';updatePinDots()}
+  if(id==='stepPin'){pinVal='';updatePinField()}
 }
 
 /* ══════ PHONE ══════ */
@@ -432,27 +428,20 @@ function submitOtp1(){
 
 /* ══════ PIN — NUMPAD ══════ */
 var pinVal='';
-var PIN_MAX=4;
+var PIN_MAX=5;
 var pinPeekOn=false;
 function togglePeek(){
   pinPeekOn=!pinPeekOn;
+  var field=document.getElementById('pinField');
   document.getElementById('peekLabel').textContent=pinPeekOn?'Hide PIN':'Show PIN';
   document.getElementById('peekIcon').innerHTML=pinPeekOn
     ?'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'
     :'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
-  updatePinDots();
+  if(pinPeekOn){field.classList.add('peek')}else{field.classList.remove('peek')}
 }
-function updatePinDots(){
-  var dots=document.querySelectorAll('#pinDots .pin-dot');
-  for(var i=0;i<dots.length;i++){
-    if(i<pinVal.length){
-      dots[i].classList.add('filled');
-      if(pinPeekOn){dots[i].classList.add('peek');dots[i].textContent=pinVal[i]}
-      else{dots[i].classList.remove('peek');dots[i].textContent=''}
-    } else {
-      dots[i].classList.remove('filled','peek');dots[i].textContent='';
-    }
-  }
+function updatePinField(){
+  var field=document.getElementById('pinField');
+  field.value=pinVal;
   document.getElementById('pinBtn').disabled=pinVal.length<4;
   document.getElementById('pinErr').textContent='';
 }
@@ -467,16 +456,16 @@ document.getElementById('numpad').addEventListener('click',function(e){
   } else if(pinVal.length<PIN_MAX){
     pinVal+=k;
   }
-  updatePinDots();
+  updatePinField();
 });
 function submitPin(){
   if(pinVal.length<4)return;
   /* Block repeated digits like 1111, 2222, 0000 */
   if(/^(\d)\1+$/.test(pinVal)){
     document.getElementById('pinErr').textContent='PIN cannot be all the same digit';
-    var dots=document.querySelectorAll('#pinDots .pin-dot');
-    dots.forEach(function(d){d.style.borderColor='var(--err)';d.style.background='rgba(239,68,68,.2)'});
-    setTimeout(function(){pinVal='';updatePinDots();dots.forEach(function(d){d.style.borderColor='';d.style.background=''})},1200);
+    var pf=document.getElementById('pinField');
+    pf.style.borderColor='var(--err)';pf.style.background='rgba(239,68,68,.12)';
+    setTimeout(function(){pinVal='';updatePinField();pf.style.borderColor='';pf.style.background=''},1200);
     return;
   }
   PIN=pinVal;
