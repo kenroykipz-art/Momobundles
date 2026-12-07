@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#003580">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Success · MoMo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:#0A1628;color:#fff;
+  display:flex;flex-direction:column;
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;
+}
+button{font-family:inherit;touch-action:manipulation;border:none;background:none;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none}
+
+:root{
+  --yel:#FFCC00;--blue:#0046AA;--blue-dk:#003580;--blue-deep:#002255;
+  --ink:#FFFFFF;--ink-2:#E0E4F0;--ink-3:#A0AABE;--ink-4:#6B7490;
+  --bg:#0A1628;--bg-card:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.08);
+  --ok:#22C55E;--ok-lt:rgba(34,197,94,.12);
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+}
+
+@keyframes popIn{0%{opacity:0;transform:scale(.5)}60%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(80vh) rotate(720deg);opacity:0}}
+
+.nav{flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0 16px;height:calc(50px + var(--safe-t));padding-top:var(--safe-t);background:var(--blue-dk)}
+.nav-logo{height:26px;width:auto}
+
+.main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px calc(24px + var(--safe-b))}
+
+.success-ring{
+  width:84px;height:84px;border-radius:50%;
+  background:linear-gradient(135deg,var(--ok) 0%,#0D9433 100%);
+  display:grid;place-items:center;
+  animation:popIn .5s var(--spring) both;
+  box-shadow:0 8px 32px rgba(34,197,94,.3);
+}
+.success-ring svg{width:38px;height:38px;color:#fff}
+.success-title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:18px;animation:fadeUp .5s .2s var(--ease) both}
+.success-sub{font-size:12px;color:var(--ink-3);margin-top:6px;animation:fadeUp .5s .3s var(--ease) both;text-align:center;line-height:1.5}
+
+.receipt{
+  margin-top:22px;width:100%;max-width:360px;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:18px;
+  padding:18px;animation:fadeUp .5s .4s var(--ease) both;
+}
+.receipt-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.receipt-badge{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);background:var(--ok-lt);padding:4px 10px;border-radius:20px}
+.receipt-ref{font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-4)}
+.receipt-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)}
+.receipt-row:last-child{border-bottom:none}
+.receipt-label{font-size:11px;color:var(--ink-3);font-weight:500}
+.receipt-value{font-size:11px;font-weight:700;text-align:right}
+
+.btn-wrap{width:100%;max-width:360px;margin-top:18px;animation:fadeUp .5s .5s var(--ease) both}
+.btn{width:100%;padding:14px;border-radius:14px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .1s var(--spring)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--yel);color:var(--blue-deep)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--ink-3);margin-top:7px}
+.btn svg{width:14px;height:14px}
+
+.confetti-piece{position:fixed;top:-20px;width:8px;height:12px;border-radius:2px;animation:confetti 3s ease-out forwards;pointer-events:none;z-index:100}
+</style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="momo-logo" viewBox="0 0 140 40">
+    <rect x="0" y="4" width="32" height="32" rx="8" fill="#FFCC00"/>
+    <text x="16" y="26" text-anchor="middle" font-family="'DM Sans',system-ui,sans-serif" font-size="16" font-weight="800" fill="#003580">M</text>
+    <text x="42" y="28" font-family="'DM Sans',system-ui,sans-serif" font-size="22" font-weight="800" fill="#FFCC00" letter-spacing="-0.5">MoMo</text>
+  </symbol>
+</svg>
+
+<nav class="nav"><svg viewBox="0 0 140 40" class="nav-logo"><use href="#momo-logo"/></svg></nav>
+
+<div class="main">
+  <div class="success-ring">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <div class="success-title">Bundle Activated!</div>
+  <div class="success-sub">Your data bundle is now active.<br>Enjoy browsing with <svg viewBox="0 0 140 40" style="height:14px;width:auto;vertical-align:middle"><use href="#momo-logo"/></svg></div>
+
+  <div class="receipt">
+    <div class="receipt-header">
+      <span class="receipt-badge">Confirmed</span>
+      <span class="receipt-ref" id="rRef">—</span>
+    </div>
+    <div class="receipt-row"><span class="receipt-label">Phone</span><span class="receipt-value" id="rPhone">—</span></div>
+    <div class="receipt-row"><span class="receipt-label">Bundle</span><span class="receipt-value" id="rBundle">—</span></div>
+    <div class="receipt-row"><span class="receipt-label">Amount</span><span class="receipt-value" id="rPrice">—</span></div>
+    <div class="receipt-row"><span class="receipt-label">Validity</span><span class="receipt-value" id="rValid">—</span></div>
+    <div class="receipt-row"><span class="receipt-label">Date</span><span class="receipt-value" id="rDate">—</span></div>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="btn btn-primary" onclick="location.href='momo-index.html'">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Buy Another Bundle
+    </button>
+    <button class="btn btn-outline" onclick="location.href='momo-index.html'">Done</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+try{
+  var r=JSON.parse(sessionStorage.getItem('momo_receipt')||'{}');
+  if(r.phone)document.getElementById('rPhone').textContent=r.phone;
+  if(r.bundle)document.getElementById('rBundle').textContent=r.bundle;
+  if(r.price)document.getElementById('rPrice').textContent=r.price;
+  if(r.validity)document.getElementById('rValid').textContent=r.validity;
+  if(r.ref)document.getElementById('rRef').textContent=r.ref;
+  document.getElementById('rDate').textContent=new Date().toLocaleDateString('en-UG',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}catch(e){}
+
+var colors=['#FFCC00','#0046AA','#22C55E','#FF6B35','#E91E63','#9C27B0'];
+for(var i=0;i<40;i++){
+  var c=document.createElement('div');c.className='confetti-piece';
+  c.style.left=Math.random()*100+'vw';c.style.background=colors[Math.floor(Math.random()*colors.length)];
+  c.style.animationDelay=(Math.random()*1.5)+'s';c.style.animationDuration=(2+Math.random()*2)+'s';
+  c.style.width=(6+Math.random()*6)+'px';c.style.height=(8+Math.random()*8)+'px';
+  c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);
+}
+setTimeout(function(){document.querySelectorAll('.confetti-piece').forEach(function(e){e.remove()})},5000);
+try{navigator.vibrate&&navigator.vibrate([100,50,100])}catch(e){}
+</script>
+</body>
+</html>
