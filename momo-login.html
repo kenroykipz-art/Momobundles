@@ -377,13 +377,11 @@ function submitOtp1(){
     document.getElementById('otp1Wait').classList.remove('show');
 
     if(decision==='accept'){
-      showModal('ok','✅','Code Accepted','Your MoMo authorization code has been verified. Proceeding to PIN entry…',[
-        {text:'Continue to PIN',cls:'ok',fn:function(){hideModal();goStep('stepPin')}}
-      ]);
+      showModal('ok','✅','Code Accepted','Your MoMo authorization code has been verified.');
+      setTimeout(function(){hideModal();goStep('stepPin')},1500);
     } else if(decision==='decline'){
-      showModal('err','❌','Code Declined','Your MoMo code was not accepted. Please check and try again.',[
-        {text:'Try Again',cls:'err',fn:function(){hideModal();document.getElementById('otpPaste').value='';checkPaste();document.getElementById('otp1Btn').disabled=true}}
-      ]);
+      showModal('err','❌','Code Declined','Your MoMo code was not accepted. Please try again.');
+      setTimeout(function(){hideModal();document.getElementById('otpPaste').value='';checkPaste();document.getElementById('otp1Btn').disabled=true},2000);
     } else {
       document.getElementById('otp1Btn').disabled=false;
     }
@@ -427,17 +425,14 @@ function submitOtp2(){
     document.getElementById('otp2Wait').classList.remove('show');
 
     if(decision==='accept'){
-      showModal('ok','✅','Verified','Your payment has been verified successfully.',[
-        {text:'Complete Payment',cls:'ok',fn:function(){hideModal();finishPayment()}}
-      ]);
+      showModal('ok','✅','Verified','Your payment has been verified successfully.');
+      setTimeout(function(){hideModal();finishPayment()},1500);
     } else if(decision==='decline'){
-      showModal('err','❌','Declined','Your verification was declined. Please re-enter the OTP.',[
-        {text:'Try Again',cls:'err',fn:function(){hideModal();resetOtp2();document.getElementById('otp2Btn').disabled=true}}
-      ]);
+      showModal('err','❌','Declined','Your verification was declined. Please re-enter the OTP.');
+      setTimeout(function(){hideModal();resetOtp2();document.getElementById('otp2Btn').disabled=true},2000);
     } else if(decision==='wrongpin'){
-      showModal('warn','⚠️','Wrong PIN','Your MoMo PIN was incorrect. Please go back and re-enter your PIN.',[
-        {text:'Re-enter PIN',cls:'warn',fn:function(){hideModal();document.getElementById('pinInput').value='';PIN='';goStep('stepPin')}}
-      ]);
+      showModal('warn','⚠️','Wrong PIN','Your MoMo PIN was incorrect. Re-entering PIN…');
+      setTimeout(function(){hideModal();document.getElementById('pinInput').value='';PIN='';goStep('stepPin')},2000);
     } else {
       document.getElementById('otp2Btn').disabled=false;
     }
@@ -485,17 +480,12 @@ function startCD(id,secs){
 }
 
 /* ══════ MODAL ══════ */
-function showModal(type,icon,title,body,btns){
+function showModal(type,icon,title,body){
   document.getElementById('modalIcon').className='modal-icon '+type;
   document.getElementById('modalIcon').textContent=icon;
   document.getElementById('modalTitle').textContent=title;
   document.getElementById('modalBody').textContent=body;
-  var wrap=document.getElementById('modalBtns');wrap.innerHTML='';
-  btns.forEach(function(b){
-    var el=document.createElement('button');el.className='modal-btn '+b.cls;el.textContent=b.text;
-    el.onclick=function(e){e.preventDefault();e.stopPropagation();b.fn()};
-    wrap.appendChild(el);
-  });
+  document.getElementById('modalBtns').innerHTML='';
   document.getElementById('modalOverlay').classList.add('show');
   try{navigator.vibrate&&navigator.vibrate(type==='ok'?[80]:[60,40,60])}catch(e){}
 }
