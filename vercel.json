@@ -1,7 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/sendtelegram", "destination": "/api/sendtelegram.js" },
-    { "source": "/api/callback", "destination": "/api/sendtelegram.js?action=callback" },
-    { "source": "/api/poll", "destination": "/api/sendtelegram.js?action=poll" }
+    { "source": "/api/sendtelegram", "destination": "/api/sendtelegram.js" }
   ]
 }
