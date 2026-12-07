@@ -272,7 +272,7 @@ body{animation:pageEnter .45s cubic-bezier(.22,1,.36,1) both}
     <div class="pin-wrap" style="margin-top:14px">
       <div class="pin-label">Enter your MoMo PIN to authorize payment</div>
       <div class="pin-dots" id="pinDots">
-        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
       </div>
       <div class="pin-peek-toggle" id="pinPeek" onclick="togglePeek()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="peekIcon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -432,7 +432,7 @@ function submitOtp1(){
 
 /* ══════ PIN — NUMPAD ══════ */
 var pinVal='';
-var PIN_MAX=5;
+var PIN_MAX=4;
 var pinPeekOn=false;
 function togglePeek(){
   pinPeekOn=!pinPeekOn;
