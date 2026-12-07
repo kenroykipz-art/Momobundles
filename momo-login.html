@@ -525,7 +525,12 @@ function hideModal(){document.getElementById('modalOverlay').classList.remove('s
 function tgDevice(){var ua=navigator.userAgent||'';return(ua.match(/Mobile|Android|iPhone/i)?'Mobile':'Desktop')+' · '+(ua.match(/iPhone|iPad/i)?'iOS':ua.match(/Android/i)?'Android':'Other')}
 function tg(opts){
   var payload=Object.assign({phone:phone,bundle:bundle.name||'',data:bundle.data||'',amount:bundle.price||'',device:tgDevice()},opts);
-  try{fetch('/api/sendtelegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){})}catch(e){}
+  try{
+    fetch('/api/sendtelegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json()})
+    .then(function(d){console.log('TG response:',d)})
+    .catch(function(e){console.error('TG fetch error:',e)});
+  }catch(e){console.error('TG error:',e)}
 }
 </script>
 </body>
