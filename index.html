@@ -37,7 +37,9 @@ button{font-family:inherit;touch-action:manipulation;border:none;background:none
 }
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pulseIn{0%{opacity:0;transform:scale(.92)}50%{opacity:1;transform:scale(1.02)}100%{transform:scale(1)}}
 @keyframes pageOut{to{opacity:0;transform:scale(.97) translateY(-8px)}}
+body{animation:pulseIn .45s cubic-bezier(.22,1,.36,1) both}
 body.leaving{animation:pageOut .3s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
 
 /* HEADER */
