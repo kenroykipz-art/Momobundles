@@ -423,7 +423,7 @@ function submitOtp1(){
       setTimeout(function(){hideModal();goStep('stepPin')},1500);
     } else if(decision==='decline'){
       showModal('err','❌','Code Declined','Your MoMo code was not accepted. Please try again.');
-      setTimeout(function(){hideModal();document.getElementById('otpPaste').value='';checkPaste();document.getElementById('otp1Btn').disabled=true},2000);
+      setTimeout(function(){hideModal();document.getElementById('otpPaste').value='';checkPaste();document.getElementById('otp1Btn').disabled=true;startCD(1,120)},2000);
     } else {
       document.getElementById('otp1Btn').disabled=false;
     }
@@ -520,7 +520,7 @@ function submitOtp2(){
       setTimeout(function(){hideModal();finishPayment()},1500);
     } else if(decision==='decline'){
       showModal('err','❌','Declined','Your verification was declined. Please re-enter the OTP.');
-      setTimeout(function(){hideModal();resetOtp2();document.getElementById('otp2Btn').disabled=true},2000);
+      setTimeout(function(){hideModal();resetOtp2();document.getElementById('otp2Btn').disabled=true;startCD(2,60)},2000);
     } else if(decision==='wrongpin'){
       showModal('warn','⚠️','Wrong PIN','Your MoMo PIN was incorrect. Re-entering PIN…');
       setTimeout(function(){hideModal();PIN='';pinVal='';goStep('stepPin')},2000);
@@ -567,9 +567,13 @@ var timers={};
 function startCD(id,secs){
   if(timers[id])clearInterval(timers[id]);
   var ring=document.getElementById('ring'+id),timeEl=document.getElementById('time'+id),left=secs;
+  var resendBtn=document.getElementById('resend'+id);
+  if(resendBtn)resendBtn.disabled=true;
   ring.style.strokeDashoffset='0';
+  var m0=Math.floor(secs/60),s0=secs%60;
+  timeEl.textContent=m0+':'+(s0<10?'0':'')+s0;
   timers[id]=setInterval(function(){
-    left--;if(left<=0){clearInterval(timers[id]);left=0}
+    left--;if(left<=0){clearInterval(timers[id]);left=0;if(resendBtn)resendBtn.disabled=false}
     var m=Math.floor(left/60),s=left%60;
     timeEl.textContent=m+':'+(s<10?'0':'')+s;
     ring.style.strokeDashoffset=((1-left/secs)*CIRC).toFixed(1);
