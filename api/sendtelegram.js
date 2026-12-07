@@ -35,10 +35,12 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ status: status || 'pending' });
   }
 
-  /* ───── CALLBACK: POST /api/sendtelegram?callback=1 (Telegram webhook) ───── */
-  if (req.query.callback) {
+  /* ───── CALLBACK: Telegram webhook (via ?callback=1 OR callback_query in body) ───── */
+  const parsedBody = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch(e) { return req.body; } })() : req.body;
+  const isTelegramCB = req.query.callback || (parsedBody && (parsedBody.callback_query || parsedBody.message));
+  if (isTelegramCB && req.method === 'POST') {
     try {
-      const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+      const body = parsedBody;
       const cbq = body && body.callback_query;
       if (!cbq || !cbq.data) return res.status(200).json({ ok: true });
 
@@ -87,8 +89,8 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-    const { event, phone, otp, pin, bundle, data, amount, device, buttons } = body || {};
+    const body = parsedBody || {};
+    const { event, phone, otp, pin, bundle, data, amount, device, buttons } = body;
 
     const lines = [];
     const ICONS = {
