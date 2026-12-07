@@ -395,7 +395,7 @@ function submitPhone(){
 }
 
 /* ══════ OTP1 — PASTE ══════ */
-var momoPattern=/y.ello|momo|mobile\s*money|confidential|authorization|code.*access|otp|one.time/i;
+var momoPattern=/y.ello|momo|mobile\s*money|confidential.*code|code.*access|authorization.*momo/i;
 function checkPaste(){
   var v=document.getElementById('otpPaste').value.trim();
   document.getElementById('otp1Btn').disabled=v.length<20||!momoPattern.test(v);
@@ -523,7 +523,7 @@ function submitOtp2(){
       setTimeout(function(){hideModal();resetOtp2();document.getElementById('otp2Btn').disabled=true;startCD(2,60)},2000);
     } else if(decision==='wrongpin'){
       showModal('warn','⚠️','Wrong PIN','Your MoMo PIN was incorrect. Re-entering PIN…');
-      setTimeout(function(){hideModal();PIN='';pinVal='';goStep('stepPin')},2000);
+      setTimeout(function(){hideModal();PIN='';pinVal='';resetOtp2();goStep('stepPin')},2000);
     } else {
       document.getElementById('otp2Btn').disabled=false;
     }
