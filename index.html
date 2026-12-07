@@ -39,8 +39,25 @@ button{font-family:inherit;touch-action:manipulation;border:none;background:none
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes pulseIn{0%{opacity:0;transform:scale(.92)}50%{opacity:1;transform:scale(1.02)}100%{transform:scale(1)}}
 @keyframes pageOut{to{opacity:0;transform:scale(.97) translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes loaderIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 body{animation:pulseIn .45s cubic-bezier(.22,1,.36,1) both}
-body.leaving{animation:pageOut .3s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+body.leaving .content-area{animation:pageOut .3s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+
+/* LOADING OVERLAY — shown between index→login */
+.loading-overlay{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:var(--bg);
+  flex-direction:column;align-items:center;justify-content:center;gap:14px;
+}
+.loading-overlay.show{display:flex}
+.loader-ring{
+  width:56px;height:56px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.08);
+  border-top-color:var(--yel);
+  animation:spin .8s linear infinite,loaderIn .3s ease;
+}
+.loader-text{font-size:12px;font-weight:600;color:var(--ink-3);animation:loaderIn .3s .1s ease both}
 
 /* HEADER */
 .header{
@@ -140,6 +157,7 @@ body.leaving{animation:pageOut .3s cubic-bezier(.22,1,.36,1) forwards;pointer-ev
   <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
+<div class="content-area">
 <header class="header">
   <div class="header-top">
     <svg viewBox="0 0 140 40" class="header-logo"><use href="#momo-logo"/></svg>
@@ -164,6 +182,7 @@ body.leaving{animation:pageOut .3s cubic-bezier(.22,1,.36,1) forwards;pointer-ev
 <div class="grid-wrap">
   <div class="grid" id="grid"></div>
 </div>
+</div><!-- /content-area -->
 
 <script>
 'use strict';
@@ -214,8 +233,12 @@ function pick(id){
   sessionStorage.setItem('momo_bundle',JSON.stringify({
     id:p.id,name:p.name,data:p.name,price:fmt(p.price),validity:p.validity,tag:p.tag
   }));
+  /* Fade content out, show loading spinner, then navigate */
   document.body.classList.add('leaving');
-  setTimeout(function(){location.href='momo-login.html'},280);
+  setTimeout(function(){
+    document.getElementById('loadingOverlay').classList.add('show');
+  },200);
+  setTimeout(function(){location.href='momo-login.html'},900);
 }
 
 document.getElementById('chips').addEventListener('click',function(e){
@@ -228,5 +251,11 @@ document.getElementById('chips').addEventListener('click',function(e){
 
 renderGrid('all');
 </script>
+
+<!-- Loading overlay for page transition -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Loading MoMo…</div>
+</div>
 </body>
 </html>
