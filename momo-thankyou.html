@@ -34,6 +34,8 @@ button{font-family:inherit;touch-action:manipulation;border:none;background:none
 @keyframes popIn{0%{opacity:0;transform:scale(.5)}60%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes confetti{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(80vh) rotate(720deg);opacity:0}}
+@keyframes pulseIn{0%{opacity:0;transform:scale(.92)}50%{opacity:1;transform:scale(1.02)}100%{transform:scale(1)}}
+body{animation:pulseIn .45s cubic-bezier(.22,1,.36,1) both}
 
 .nav{flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0 16px;height:calc(50px + var(--safe-t));padding-top:var(--safe-t);background:var(--blue-dk)}
 .nav-logo{height:26px;width:auto}
