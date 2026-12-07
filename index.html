@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#FFCC00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MTN MoMo Bundles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:#FFF9E6;
+  color:#1A1A2E;
+  display:flex;flex-direction:column;
+  position:fixed;inset:0;width:100%;
+  height:100vh;height:100dvh;
+  overflow:hidden;
+}
+button{font-family:inherit;touch-action:manipulation;border:none;background:none;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none}
+*{-webkit-user-select:none;user-select:none}
+
+:root{
+  --yel:#FFCC00;
+  --yel-dk:#E6B800;
+  --yel-lt:#FFF3CC;
+  --blue:#0046AA;
+  --blue-dk:#003580;
+  --blue-lt:rgba(0,70,170,.08);
+  --ink:#1A1A2E;
+  --ink-2:#3D3D56;
+  --ink-3:#6B6B80;
+  --ink-4:#9E9EB0;
+  --surf:#FFFFFF;
+  --surf-lo:#FFF9E6;
+  --line:#F0E8D0;
+  --line-2:#E8E0C8;
+  --ok:#16A34A;
+  --red:#DC2626;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --font-display:'DM Sans',system-ui,sans-serif;
+  --font-mono:'DM Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes card-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes logoPulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes rip-anim{to{transform:scale(4);opacity:0}}
+
+/* NAV */
+.nav{
+  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;height:calc(52px + var(--safe-t));padding-top:var(--safe-t);
+  background:var(--yel);position:relative;z-index:10;
+}
+.nav-brand{display:flex;align-items:center;gap:8px}
+.nav-logo{height:28px;width:auto;color:var(--blue)}
+.nav-pill{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(0,70,170,.12);
+  font-size:11px;font-weight:700;color:var(--blue);
+}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+
+/* HEADER */
+.header{
+  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 0 clamp(6px,1.5vw,10px);
+}
+.header-title{font-family:var(--font-display);font-size:clamp(16px,4.2vw,20px);font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.header-sub{font-size:clamp(10px,2.6vw,12px);font-weight:500;color:var(--ink-3);margin-top:1px}
+.header-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 10px;border-radius:999px;
+  background:var(--blue-lt);border:1px solid rgba(0,70,170,.12);
+  font-size:clamp(9px,2.3vw,11px);font-weight:700;color:var(--blue);
+  white-space:nowrap;
+}
+
+/* TABS */
+.tabs{
+  flex-shrink:0;display:flex;gap:6px;
+  padding:0 0 clamp(6px,1.5vw,8px);
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex-shrink:0;padding:6px 14px;border-radius:999px;
+  font-size:clamp(10px,2.6vw,12px);font-weight:700;
+  background:var(--surf);border:1px solid var(--line);
+  color:var(--ink-3);transition:all .15s;white-space:nowrap;
+}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* MAIN */
+.main{
+  flex:1;min-height:0;display:flex;flex-direction:column;
+  padding:clamp(8px,2vw,12px) clamp(10px,2.5vw,16px) max(8px,var(--safe-b));
+  overflow:hidden;
+}
+
+/* PLANS GRID */
+.plans{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(4,1fr);
+  gap:clamp(5px,1.2vw,7px);
+  overflow:hidden;
+}
+
+/* CARD */
+.plan-card{
+  position:relative;background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:clamp(12px,3vw,14px);
+  padding:clamp(8px,2vw,10px) clamp(8px,2vw,10px) clamp(6px,1.5vw,8px);
+  display:flex;flex-direction:column;
+  text-align:left;cursor:pointer;
+  transition:border-color .15s,transform .1s var(--spring),box-shadow .15s;
+  will-change:transform;overflow:hidden;
+  border-left:3px solid var(--yel);
+  animation:card-in .35s var(--ease) both;
+}
+.plan-card:active{transform:scale(.975)}
+.plan-card.popular{
+  border-left-color:var(--blue);
+  box-shadow:0 2px 14px rgba(0,70,170,.12);
+}
+.plan-card.popular::after{
+  content:'';position:absolute;top:0;left:-1px;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),#4A90D9,var(--blue));
+  border-radius:14px 14px 0 0;
+}
+
+/* ICON CIRCLE */
+.plan-icon-circle{
+  width:clamp(26px,6.5vw,30px);height:clamp(26px,6.5vw,30px);
+  border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  margin-bottom:clamp(2px,.5vw,3px);
+  background:var(--blue-lt);color:var(--blue);
+}
+.plan-icon-circle svg{width:48%;height:48%}
+
+/* TAG */
+.plan-tag{
+  display:inline-flex;align-self:flex-start;align-items:center;gap:clamp(2px,.5vw,3px);
+  padding:clamp(2px,.5vw,3px) clamp(5px,1.2vw,7px);
+  background:var(--yel-lt);border:1px solid rgba(255,204,0,.3);
+  border-radius:999px;
+  font-size:clamp(6.5px,1.6vw,7.5px);font-weight:700;
+  color:var(--blue);line-height:1;white-space:nowrap;
+  margin-bottom:clamp(1px,.3vw,2px);
+}
+.plan-card.popular .plan-tag{background:var(--blue-lt);border-color:rgba(0,70,170,.15);color:var(--blue)}
+
+/* HERO DATA */
+.plan-hero{display:flex;align-items:baseline;gap:clamp(1px,.3vw,2px)}
+.plan-data{
+  font-family:var(--font-display);
+  font-size:clamp(22px,5.8vw,28px);font-weight:800;
+  letter-spacing:-.04em;line-height:1;color:var(--ink);
+  font-feature-settings:'tnum';
+}
+.plan-unit{
+  font-family:var(--font-display);
+  font-size:clamp(10px,2.5vw,12px);font-weight:700;
+  color:var(--ink-3);line-height:1;
+}
+.plan-desc{
+  font-size:clamp(7.5px,1.9vw,9px);font-weight:500;
+  color:var(--ink-4);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin:clamp(1px,.3vw,2px) 0 0;
+}
+
+/* FEATURE PILLS */
+.plan-features{display:flex;flex-wrap:wrap;gap:clamp(2px,.4vw,3px);margin:clamp(3px,.7vw,4px) 0 0}
+.plan-feat{
+  display:inline-flex;align-items:center;gap:clamp(1px,.3vw,2px);
+  padding:clamp(1.5px,.4vw,2px) clamp(4px,1vw,5px);
+  background:var(--blue-lt);border:1px solid rgba(0,70,170,.08);
+  border-radius:999px;
+  font-size:clamp(5.5px,1.4vw,6.5px);font-weight:600;
+  color:var(--ink-3);line-height:1;white-space:nowrap;
+}
+.plan-feat svg{width:clamp(7px,1.6vw,8px);height:clamp(7px,1.6vw,8px);color:var(--blue);flex-shrink:0}
+
+/* METER */
+.plan-meter{height:clamp(2px,.5vw,3px);background:rgba(0,70,170,.06);border-radius:99px;margin:clamp(2px,.5vw,3px) 0 0;overflow:hidden}
+.plan-meter-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),#4A90D9)}
+
+/* VALIDITY */
+.plan-val-line{display:flex;align-items:center;gap:clamp(3px,.8vw,5px);margin:clamp(3px,.7vw,4px) 0 0}
+.plan-validity{font-size:clamp(8px,2vw,9.5px);font-weight:600;color:var(--ink-4);line-height:1}
+.plan-dot{width:2px;height:2px;border-radius:50%;background:var(--ink-4);flex-shrink:0;opacity:.5}
+.plan-perday{font-family:var(--font-mono);font-size:clamp(7px,1.8vw,8.5px);font-weight:500;color:var(--ok);line-height:1;font-feature-settings:'tnum'}
+
+/* DIVIDER */
+.plan-divider{height:1px;background:var(--line-2);flex-shrink:0;margin-top:auto}
+
+/* PRICE BAR */
+.plan-price-bar{display:flex;align-items:center;justify-content:space-between;padding-top:clamp(5px,1.2vw,7px)}
+.plan-price-left{display:flex;align-items:baseline;gap:clamp(3px,.8vw,5px)}
+.plan-was{font-size:clamp(8px,2vw,9.5px);font-weight:600;color:var(--ink-4);text-decoration:line-through;font-feature-settings:'tnum';line-height:1}
+.plan-price{font-family:var(--font-display);font-size:clamp(13px,3.3vw,16px);font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1;font-feature-settings:'tnum'}
+
+/* CTA */
+.plan-cta{
+  width:clamp(24px,6vw,28px);height:clamp(24px,6vw,28px);
+  border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:var(--blue);transition:background .12s,transform .12s var(--spring);
+}
+.plan-cta svg{width:42%;height:42%;color:#fff}
+.plan-card:active .plan-cta{transform:scale(.9)}
+
+/* SAVE BADGE */
+.plan-save{
+  position:absolute;top:0;right:0;
+  padding:1.5px clamp(5px,1.3vw,7px) 2px;
+  background:var(--ok);color:#fff;
+  font-size:clamp(6.5px,1.6vw,7.5px);font-weight:800;letter-spacing:.03em;
+  border-radius:0 clamp(10px,2.5vw,12px) 0 clamp(6px,1.5vw,8px);line-height:1.2;
+}
+.plan-pop-label{
+  position:absolute;top:0;left:0;
+  padding:1.5px clamp(6px,1.5vw,8px) 2px;
+  background:var(--blue);color:#fff;
+  font-size:clamp(6px,1.5vw,7px);font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:clamp(10px,2.5vw,12px) 0 clamp(6px,1.5vw,8px) 0;line-height:1.3;
+}
+
+/* FOOTER */
+.footer-inline{flex-shrink:0;text-align:center;font-size:clamp(8px,2vw,9.5px);color:var(--ink-4);line-height:1.2;padding:1px 0;opacity:.7}
+
+/* TRANSITION OVERLAY */
+.t-overlay{position:fixed;inset:0;z-index:999;background:rgba(255,249,230,.96);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.t-overlay.show{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+.t-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;pointer-events:none}
+.t-bar-fill{height:100%;width:0;background:var(--blue);border-radius:0 2px 2px 0;transition:width .5s cubic-bezier(.1,0,.3,1)}
+
+/* RIPPLE */
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(0,70,170,.08);transform:scale(0);animation:rip-anim .55s ease forwards}
+
+html,*{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+
+/* SHORT SCREENS */
+@media(max-height:640px){
+  .nav{height:calc(42px + var(--safe-t))}
+  .header-title{font-size:13px}
+  .plan-card{padding:6px 7px 5px;border-radius:9px}
+  .plan-data{font-size:18px}
+  .plan-unit{font-size:9px}
+  .plan-price{font-size:11px}
+  .plan-was{font-size:7px}
+  .plan-tag{font-size:6px;padding:1.5px 4px}
+  .plan-save{font-size:5.5px;padding:1px 4px}
+  .plan-pop-label{font-size:5px;padding:1px 5px}
+  .plans{gap:3px}
+  .plan-validity{font-size:7px}
+  .plan-perday{font-size:6.5px}
+  .plan-desc{font-size:6.5px}
+  .plan-cta{width:18px;height:18px}
+  .plan-icon-circle{width:20px;height:20px}
+  .plan-val-line{margin:2px 0 0}
+  .plan-price-bar{padding-top:3px}
+  .plan-feat{font-size:5px;padding:1px 3px}
+  .plan-feat svg{width:6px;height:6px}
+  .plan-features{gap:2px;margin:2px 0 0}
+  .plan-meter{height:2px;margin:2px 0 0}
+}
+@media(max-width:360px){
+  .main{padding:6px 6px max(6px,var(--safe-b))}
+  .plans{gap:4px}
+  .plan-card{padding:6px 7px 5px}
+}
+@media(min-width:430px){
+  .main{padding:12px 14px max(10px,var(--safe-b))}
+  .plans{gap:7px}
+}
+@media(min-width:600px){
+  .main{max-width:560px;margin-inline:auto}
+  .plans{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- MoMo Logo SVG sprite -->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="momo-logo" viewBox="0 0 140 40">
+    <rect x="0" y="4" width="32" height="32" rx="8" fill="currentColor"/>
+    <text x="16" y="26" text-anchor="middle" font-family="'DM Sans',system-ui,sans-serif" font-size="16" font-weight="800" fill="#FFCC00">M</text>
+    <text x="42" y="28" font-family="'DM Sans',system-ui,sans-serif" font-size="22" font-weight="800" fill="currentColor" letter-spacing="-0.5">MoMo</text>
+  </symbol>
+</svg>
+
+<div class="t-overlay" id="tOverlay"><svg viewBox="0 0 140 40" style="height:22px;width:auto;color:var(--blue);animation:logoPulse 1.6s ease-in-out infinite"><use href="#momo-logo"/></svg></div>
+<div class="t-bar"><div class="t-bar-fill" id="tBarFill"></div></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <svg viewBox="0 0 140 40" class="nav-logo"><use href="#momo-logo"/></svg>
+  </div>
+  <div class="nav-pill"><div class="nav-dot"></div><span>Uganda · UGX</span></div>
+</nav>
+
+<div class="main">
+  <div class="header">
+    <div class="header-left">
+      <div class="header-title">Data Bundles</div>
+      <div class="header-sub">Pay with MoMo · Instant activation</div>
+    </div>
+    <span class="header-badge">📶 Y'ello</span>
+  </div>
+
+  <div class="plans" id="plans"></div>
+  <div class="footer-inline">© 2026 MTN Uganda · MoMo</div>
+</div>
+
+<script>
+'use strict';
+
+var PLANS = [
+  {id:'b1',name:'200 MB',validity:'1 day',days:1,price:'UGX 500',wasPrice:'UGX 800',
+   tag:'Starter',icon:'msg',desc:'Chat & emails',meter:8,features:['WhatsApp','Email'],
+   fullDesc:'Light browsing bundle for messaging and emails. Perfect for a quick day online.',
+   includes:['200 MB data','WhatsApp included','Valid 24 hours']},
+  {id:'b2',name:'500 MB',validity:'1 day',days:1,price:'UGX 1,000',wasPrice:'UGX 1,500',
+   tag:'Daily',icon:'web',desc:'Browse & social media',meter:15,features:['Web','Social'],
+   fullDesc:'A solid daily bundle for browsing, social media and light streaming.',
+   includes:['500 MB data','Social media','Web browsing','Valid 24 hours']},
+  {id:'b3',name:'1 GB',validity:'3 days',days:3,price:'UGX 2,500',wasPrice:'UGX 4,000',
+   tag:'Social',icon:'social',desc:'Facebook, TikTok, Insta',meter:22,features:['Social','Stream'],
+   fullDesc:'3-day social media bundle. Stream, scroll and share without worrying.',
+   includes:['1 GB data','Facebook & Instagram','TikTok','Valid 3 days']},
+  {id:'b4',name:'2 GB',validity:'7 days',days:7,price:'UGX 5,000',wasPrice:'UGX 7,500',
+   tag:'Weekly',popular:true,icon:'star',desc:'Most popular weekly',meter:35,features:['YouTube','Social','Web'],
+   fullDesc:'Our most popular weekly bundle. Stream YouTube, browse and stay connected all week.',
+   includes:['2 GB data','YouTube streaming','Social media','Valid 7 days']},
+  {id:'b5',name:'5 GB',validity:'30 days',days:30,price:'UGX 10,000',wasPrice:'UGX 15,000',
+   tag:'Monthly',icon:'zap',desc:'Streaming & work',meter:50,features:['HD','Work','Hotspot'],
+   fullDesc:'A monthly bundle for streaming, remote work and sharing your connection.',
+   includes:['5 GB data','HD streaming','Hotspot sharing','Valid 30 days']},
+  {id:'b6',name:'10 GB',validity:'30 days',days:30,price:'UGX 20,000',wasPrice:'UGX 30,000',
+   tag:'Best Value',popular:true,icon:'download',desc:'HD streaming & family',meter:70,features:['4K','Family','Cloud'],
+   fullDesc:'10 GB for heavy users. Stream in HD, share with family, back up to the cloud.',
+   includes:['10 GB data','4K streaming','Family sharing','Cloud backup','Valid 30 days']},
+  {id:'b7',name:'25 GB',validity:'30 days',days:30,price:'UGX 40,000',wasPrice:'UGX 60,000',
+   tag:'Premium',icon:'rocket',desc:'Pro: 4K + hotspot',meter:88,features:['4K','Hotspot','Pro'],
+   fullDesc:'Our premium bundle for professionals. Unlimited streaming, hotspot and cloud.',
+   includes:['25 GB data','4K streaming','Hotspot included','Valid 30 days']},
+  {id:'b8',name:'Unlimited',validity:'30 days',days:30,price:'UGX 70,000',wasPrice:'UGX 100,000',
+   tag:'Ultra',icon:'video',desc:'Zero limits, zero worries',meter:100,features:['Unlimited','4K','Hotspot'],
+   fullDesc:'Unlimited data for 30 days. No caps, no throttling. The best of MTN.',
+   includes:['Unlimited data','4K streaming','Unlimited hotspot','Valid 30 days']}
+];
+
+function hap(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+var H={tick:4,tap:8,select:[6,4,8]};
+
+var ICONS={
+  msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  social:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M17 2h4v4M15 9l6.1-6.1M9 22H5a2 2 0 0 1-2-2v-4m6-1L2.9 21.1M15 2v5a2 2 0 0 0 2 2h5M2 15h5a2 2 0 0 1 2 2v5"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  zap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  rocket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="2" y="4" width="15" height="16" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>'
+};
+
+var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function calcSave(w,n){var a=parseInt(w.replace(/[^0-9]/g,'')),b=parseInt(n.replace(/[^0-9]/g,''));if(!a||!b||a<=b)return 0;return Math.round((1-b/a)*100)}
+function perDay(pr,d){var n=parseInt(pr.replace(/[^0-9]/g,''));if(!n||!d)return '';var pd=Math.round(n/d);return 'UGX '+pd.toLocaleString()+'/d'}
+function splitName(nm){if(nm==='Unlimited')return{num:'∞',unit:''};var p=nm.split(' ');return{num:p[0],unit:p[1]||''}}
+
+function renderPlans(){
+  var wrap=document.getElementById('plans'),out=[];
+  for(var i=0;i<PLANS.length;i++){
+    var p=PLANS[i],cls='plan-card'+(p.popular?' popular':''),d=splitName(p.name);
+    var sav=p.wasPrice?calcSave(p.wasPrice,p.price):0,showSav=sav>=30;
+    var pd=perDay(p.price,p.days);
+    out.push(
+      '<div class="'+cls+'" data-idx="'+i+'" onclick="openPlan('+i+')" role="button" tabindex="0" style="animation-delay:'+(i*40)+'ms">'
+      +(p.popular?'<span class="plan-pop-label">★ '+p.tag+'</span>':'')
+      +(showSav?'<span class="plan-save">-'+sav+'%</span>':'')
+      +'<div class="plan-icon-circle">'+(ICONS[p.icon]||'')+'</div>'
+      +'<div class="plan-hero"><span class="plan-data">'+d.num+'</span>'+(d.unit?'<span class="plan-unit">'+d.unit+'</span>':'')+'</div>'
+      +(p.desc?'<div class="plan-desc">'+p.desc+'</div>':'')
+      +(p.features?'<div class="plan-features">'+p.features.map(function(f){return '<span class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>'+f+'</span>'}).join('')+'</div>':'')
+      +(p.meter?'<div class="plan-meter"><div class="plan-meter-fill" style="width:'+p.meter+'%"></div></div>':'')
+      +'<div class="plan-val-line"><span class="plan-validity">'+p.validity+'</span>'+(pd?'<span class="plan-dot"></span><span class="plan-perday">'+pd+'</span>':'')+'</div>'
+      +'<div class="plan-divider"></div>'
+      +'<div class="plan-price-bar"><div class="plan-price-left">'+(p.wasPrice?'<span class="plan-was">'+p.wasPrice+'</span>':'')+'<span class="plan-price">'+p.price+'</span></div><div class="plan-cta">'+ARROW+'</div></div>'
+      +'</div>'
+    );
+  }
+  wrap.innerHTML=out.join('');
+}
+
+function navigate(url){
+  var o=document.getElementById('tOverlay'),f=document.getElementById('tBarFill');
+  if(!o||!f){location.href=url;return}
+  f.style.width='0%';f.style.transition='none';o.classList.add('show');
+  requestAnimationFrame(function(){f.style.transition='width .5s cubic-bezier(.1,0,.3,1)';f.style.width='80%'});
+  setTimeout(function(){f.style.transition='width .2s ease';f.style.width='100%';setTimeout(function(){location.href=url},200)},500);
+}
+
+function openPlan(i){
+  var p=PLANS[i];if(!p)return;
+  hap(H.select);
+  sessionStorage.setItem('momo_bundle',JSON.stringify({id:p.id,name:p.name,validity:p.validity,price:p.price,data:p.name,tag:p.tag,desc:p.fullDesc,includes:p.includes}));
+  navigate('momo-login.html');
+}
+
+renderPlans();
+</script>
+</body>
+</html>
